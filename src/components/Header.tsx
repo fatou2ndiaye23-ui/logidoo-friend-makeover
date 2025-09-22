@@ -16,10 +16,10 @@ const Header = () => {
         <nav className="hidden md:flex items-center space-x-8">
           <a href="/track" className="nav-link">Suivre mon colis</a>
           <a href="/quote" className="nav-link">Demande de cotation</a>
-          <a href="#tools" className="nav-link">Outils</a>
-          <a href="#products" className="nav-link">Produits</a>
-          <a href="#enterprise" className="nav-link">Entreprise</a>
-          <a href="#developer" className="nav-link">Portail développeur</a>
+          <a href="/" className="nav-link">Outils</a>
+          <a href="/" className="nav-link">Produits</a>
+          <a href="/" className="nav-link">Entreprise</a>
+          <a href="/" className="nav-link">Portail développeur</a>
         </nav>
 
         {/* CTA Buttons */}
