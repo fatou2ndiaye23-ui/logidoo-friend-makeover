@@ -2,8 +2,10 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Truck, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const UpcomingDepartures = () => {
+  const navigate = useNavigate();
   return (
     <section className="py-16 px-4 bg-background">
       <div className="container mx-auto">
@@ -67,12 +69,18 @@ const UpcomingDepartures = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="btn-gradient">
+              <Button 
+                className="btn-gradient"
+                onClick={() => navigate('/quote')}
+              >
                 Demande de devis
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               
-              <Button variant="outline">
+              <Button 
+                variant="outline"
+                onClick={() => navigate('/track')}
+              >
                 Voir tous les prochains départs
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
