@@ -30,10 +30,10 @@ const Header = () => {
         <nav className="hidden md:flex items-center space-x-8">
           <a href="/track" className="nav-link">Suivre mon colis</a>
           <a href="/quote" className="nav-link">Demande de cotation</a>
-          <a href="/#tools" className="nav-link">Outils</a>
-          <a href="/#products" className="nav-link">Produits</a>
-          <a href="/#about" className="nav-link">Entreprise</a>
-          <a href="/#api" className="nav-link">Portail développeur</a>
+          <a href="/tools" className="nav-link">Outils</a>
+          <a href="/products" className="nav-link">Produits</a>
+          <a href="/about" className="nav-link">Entreprise</a>
+          <a href="/api" className="nav-link">Portail développeur</a>
         </nav>
 
         {/* CTA Buttons */}
@@ -52,7 +52,7 @@ const Header = () => {
               Se connecter
             </Button>
           )}
-          <Button className="btn-gradient hidden md:inline-flex" onClick={() => window.open('mailto:commercial@logidoo.com', '_blank')}>
+          <Button className="btn-gradient hidden md:inline-flex" onClick={() => navigate('/contact')}>
             Service commercial
           </Button>
         </div>

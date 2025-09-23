@@ -16,28 +16,28 @@ const Footer = () => {
     {
       title: "Solutions",
       links: [
-        { name: "Entreprises", href: "/#enterprise" },
-        { name: "Particuliers", href: "/#individuals" },
-        { name: "E-commerce", href: "/#ecommerce" },
-        { name: "API Développeurs", href: "/#api" }
+        { name: "Entreprises", href: "/products" },
+        { name: "Particuliers", href: "/products" },
+        { name: "E-commerce", href: "/products" },
+        { name: "API Développeurs", href: "/api" }
       ]
     },
     {
       title: "Support",
       links: [
-        { name: "Centre d'aide", href: "mailto:support@logidoo.com" },
-        { name: "Contactez-nous", href: "mailto:contact@logidoo.com" },
-        { name: "Documentation", href: "/#docs" },
-        { name: "FAQ", href: "/#faq" }
+        { name: "Centre d'aide", href: "/contact" },
+        { name: "Contactez-nous", href: "/contact" },
+        { name: "Documentation", href: "/api" },
+        { name: "FAQ", href: "/contact" }
       ]
     },
     {
       title: "Entreprise",
       links: [
-        { name: "À propos", href: "/#about" },
-        { name: "Carrières", href: "mailto:careers@logidoo.com" },
-        { name: "Presse", href: "mailto:presse@logidoo.com" },
-        { name: "Partenaires", href: "/#partners" }
+        { name: "À propos", href: "/about" },
+        { name: "Carrières", href: "/contact" },
+        { name: "Presse", href: "/contact" },
+        { name: "Partenaires", href: "/contact" }
       ]
     }
   ];

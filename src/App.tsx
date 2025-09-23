@@ -8,6 +8,11 @@ import Index from "./pages/Index";
 import Track from "./pages/Track";
 import Quote from "./pages/Quote";
 import Auth from "./pages/Auth";
+import Tools from "./pages/Tools";
+import Products from "./pages/Products";
+import About from "./pages/About";
+import API from "./pages/API";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +29,11 @@ const App = () => (
             <Route path="/track" element={<Track />} />
             <Route path="/quote" element={<Quote />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/tools" element={<Tools />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/api" element={<API />} />
+            <Route path="/contact" element={<Contact />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
