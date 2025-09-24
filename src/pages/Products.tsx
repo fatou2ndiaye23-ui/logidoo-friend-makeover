@@ -9,7 +9,7 @@ const Products = () => {
   const products = [
     {
       icon: Plane,
-      title: "Logidoo Air",
+      title: "Teranga Air",
       description: "Solution complète pour le transport aérien de marchandises",
       features: ["Suivi en temps réel", "Assurance incluse", "Livraison express", "Réseau mondial"],
       badge: "Populaire",
@@ -17,7 +17,7 @@ const Products = () => {
     },
     {
       icon: Ship,
-      title: "Logidoo Sea",
+      title: "Teranga Sea",
       description: "Transport maritime économique pour vos gros volumes",
       features: ["Conteneurs FCL/LCL", "Dédouanement", "Transport multi-modal", "Économique"],
       badge: "Économique",
@@ -25,7 +25,7 @@ const Products = () => {
     },
     {
       icon: Truck,
-      title: "Logidoo Road",
+      title: "Teranga Road",
       description: "Transport terrestre flexible et rapide",
       features: ["Livraison J+1", "Réseau européen", "Véhicules adaptés", "Flexibilité"],
       badge: "Rapide",
@@ -33,7 +33,7 @@ const Products = () => {
     },
     {
       icon: Package2,
-      title: "Logidoo Express",
+      title: "Teranga Express",
       description: "Service de livraison ultra-rapide pour vos urgences",
       features: ["Livraison same-day", "Suivi GPS", "Service 24/7", "Garantie horaire"],
       badge: "Premium",
@@ -41,7 +41,7 @@ const Products = () => {
     },
     {
       icon: Zap,
-      title: "Logidoo Connect",
+      title: "Teranga Connect",
       description: "Plateforme digitale pour gérer tous vos envois",
       features: ["Tableau de bord", "API intégration", "Rapports détaillés", "Multi-utilisateurs"],
       badge: "Digital",
@@ -49,7 +49,7 @@ const Products = () => {
     },
     {
       icon: Shield,
-      title: "Logidoo Secure",
+      title: "Teranga Secure",
       description: "Transport sécurisé pour vos marchandises sensibles",
       features: ["Transport blindé", "Assurance premium", "Traçabilité totale", "Équipe spécialisée"],
       badge: "Sécurisé",

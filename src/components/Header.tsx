@@ -22,8 +22,8 @@ const Header = () => {
       <div className="container mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2">
-          <img src={logoImage} alt="Logidoo" className="h-8 w-auto" />
-          <span className="text-2xl font-bold text-foreground">logidoo</span>
+          <img src={logoImage} alt="TERANGA LOGIX" className="h-8 w-auto" />
+          <span className="text-2xl font-bold text-foreground">Teranga Logix</span>
         </div>
 
         {/* Navigation */}

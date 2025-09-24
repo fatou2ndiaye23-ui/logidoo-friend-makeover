@@ -27,7 +27,7 @@ const Hero = () => {
                 <br />
                 <span className="text-primary">offres de transport</span>
                 <br />
-                avec <span className="text-primary">logidoo</span>
+                avec <span className="text-primary">Teranga Logix</span>
               </h1>
               
               <p className="text-xl text-muted-foreground max-w-md">

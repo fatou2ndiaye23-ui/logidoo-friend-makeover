@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Logidoo-inspired Design System - Transport & Logistics Platform
+/* TERANGA LOGIX Design System - Transport & Logistics Platform
 All colors MUST be HSL.
 */
 
@@ -12,8 +12,8 @@ All colors MUST be HSL.
     --background: 0 0% 100%;
     --foreground: 220 15% 20%;
     
-    /* Brand colors - Logidoo yellow/gold theme */
-    --primary: 45 100% 60%; /* Logidoo yellow #F5C842 */
+    /* Brand colors - TERANGA LOGIX yellow/gold theme */
+    --primary: 45 100% 60%; /* TERANGA LOGIX yellow #F5C842 */
     --primary-foreground: 220 15% 20%;
     --primary-hover: 45 100% 55%;
     

@@ -60,22 +60,22 @@ const API = () => {
   const sdks = [
     {
       language: "JavaScript",
-      package: "npm install @logidoo/js-sdk",
+      package: "npm install @terangalogix/js-sdk",
       documentation: "/docs/javascript"
     },
     {
       language: "Python",
-      package: "pip install logidoo-python",
+      package: "pip install terangalogix-python",
       documentation: "/docs/python"
     },
     {
       language: "PHP",
-      package: "composer require logidoo/php-sdk",
+      package: "composer require terangalogix/php-sdk",
       documentation: "/docs/php"
     },
     {
       language: "Java",
-      package: "maven: com.logidoo:java-sdk",
+      package: "maven: com.terangalogix:java-sdk",
       documentation: "/docs/java"
     }
   ];

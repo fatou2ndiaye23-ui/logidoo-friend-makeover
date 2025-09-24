@@ -55,7 +55,7 @@ const Tools = () => {
       <Header />
       <main className="container mx-auto px-4 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-foreground mb-4">Outils Logidoo</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-4">Outils TERANGA LOGIX</h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Découvrez notre suite d'outils conçus pour optimiser vos opérations logistiques 
             et améliorer l'efficacité de vos transports.

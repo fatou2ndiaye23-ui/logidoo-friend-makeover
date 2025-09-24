@@ -60,7 +60,7 @@ const About = () => {
       <main className="container mx-auto px-4 py-12">
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-foreground mb-4">À propos de Logidoo</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-4">À propos de TERANGA LOGIX</h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Depuis 2015, nous révolutionnons le secteur de la logistique en Afrique avec des solutions 
             innovantes et un service client exceptionnel.

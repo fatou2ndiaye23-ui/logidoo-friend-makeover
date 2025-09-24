@@ -24,7 +24,7 @@ const testimonials = [
   },
   {
     id: 3,
-    content: "Interface intuitive et service client réactif. Logidoo a transformé notre gestion logistique. Les tarifs sont compétitifs et la plateforme très fiable.",
+    content: "Interface intuitive et service client réactif. TERANGA LOGIX a transformé notre gestion logistique. Les tarifs sont compétitifs et la plateforme très fiable.",
     author: {
       name: "Marie Kouadio",
       role: "Directrice Logistique",

@@ -19,7 +19,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email",
-      info: "commercial@logidoo.com",
+      info: "commercial@terangalogix.com",
       description: "Réponse sous 2h ouvrées"
     },
     {
@@ -158,7 +158,7 @@ const Contact = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Pourquoi choisir Logidoo ?</CardTitle>
+                <CardTitle>Pourquoi choisir TERANGA LOGIX ?</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3">
