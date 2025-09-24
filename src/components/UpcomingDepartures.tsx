@@ -79,7 +79,7 @@ const UpcomingDepartures = () => {
               
               <Button 
                 variant="outline"
-                onClick={() => navigate('/track')}
+                onClick={() => navigate('/departures')}
               >
                 Voir tous les prochains départs
                 <ArrowRight className="ml-2 h-4 w-4" />

@@ -22,6 +22,7 @@ export type Database = {
           id: string
           last_name: string | null
           phone: string | null
+          role: Database["public"]["Enums"]["user_role"] | null
           updated_at: string
           user_id: string
         }
@@ -32,6 +33,7 @@ export type Database = {
           id?: string
           last_name?: string | null
           phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"] | null
           updated_at?: string
           user_id: string
         }
@@ -42,8 +44,63 @@ export type Database = {
           id?: string
           last_name?: string | null
           phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"] | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      quotes: {
+        Row: {
+          contact_email: string
+          contact_name: string
+          contact_phone: string | null
+          created_at: string
+          departure: string
+          description: string | null
+          destination: string
+          dimensions: string | null
+          id: string
+          package_type: string | null
+          status: string | null
+          transport_mode: string
+          updated_at: string
+          urgency: string | null
+          weight: string
+        }
+        Insert: {
+          contact_email: string
+          contact_name: string
+          contact_phone?: string | null
+          created_at?: string
+          departure: string
+          description?: string | null
+          destination: string
+          dimensions?: string | null
+          id?: string
+          package_type?: string | null
+          status?: string | null
+          transport_mode: string
+          updated_at?: string
+          urgency?: string | null
+          weight: string
+        }
+        Update: {
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string | null
+          created_at?: string
+          departure?: string
+          description?: string | null
+          destination?: string
+          dimensions?: string | null
+          id?: string
+          package_type?: string | null
+          status?: string | null
+          transport_mode?: string
+          updated_at?: string
+          urgency?: string | null
+          weight?: string
         }
         Relationships: []
       }
@@ -55,7 +112,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      user_role: "client" | "admin" | "developer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -182,6 +239,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      user_role: ["client", "admin", "developer"],
+    },
   },
 } as const

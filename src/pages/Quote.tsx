@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -27,10 +28,26 @@ const Quote = () => {
     setFormData(prev => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Demande de devis:', formData);
-    // Ici vous pourriez envoyer les données à votre backend
+    try {
+      const { error } = await supabase
+        .from('quotes')
+        .insert([formData]);
+      
+      if (error) throw error;
+      
+      alert('Demande de devis envoyée avec succès !');
+      // Reset form
+      setFormData({
+        departure: '', destination: '', transportMode: '', packageType: '',
+        weight: '', dimensions: '', description: '', urgency: '',
+        contactName: '', contactEmail: '', contactPhone: ''
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Erreur lors de l\'envoi de la demande');
+    }
   };
 
   return (

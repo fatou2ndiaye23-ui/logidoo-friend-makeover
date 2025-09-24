@@ -12,7 +12,14 @@ const Hero = () => {
   const [transportType, setTransportType] = useState('express');
 
   const handleSearch = () => {
-    console.log('Recherche:', { departure, destination, transportMode, transportType });
+    // Rediriger vers la page de devis avec les paramètres
+    const params = new URLSearchParams({
+      departure,
+      destination,
+      transportMode,
+      transportType
+    });
+    window.location.href = `/quote?${params.toString()}`;
   };
 
   return (
