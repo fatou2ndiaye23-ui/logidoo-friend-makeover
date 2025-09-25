@@ -3,8 +3,19 @@ import Footer from '@/components/Footer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calculator, Truck, MapPin, Clock, Package, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
 
 const Tools = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleToolClick = (toolName: string) => {
+    toast({
+      title: `${toolName} - Bientôt disponible`,
+      description: "Cette fonctionnalité sera disponible dans une prochaine mise à jour.",
+    });
+  };
   const tools = [
     {
       icon: Calculator,
@@ -75,7 +86,7 @@ const Tools = () => {
                 <CardDescription className="mb-4">
                   {tool.description}
                 </CardDescription>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full" onClick={() => handleToolClick(tool.title)}>
                   {tool.action}
                 </Button>
               </CardContent>
@@ -90,7 +101,7 @@ const Tools = () => {
           <p className="text-muted-foreground mb-6">
             Notre équipe peut développer des solutions sur mesure pour répondre à vos besoins spécifiques.
           </p>
-          <Button className="btn-gradient">
+          <Button className="btn-gradient" onClick={() => navigate('/contact')}>
             Contactez nos experts
           </Button>
         </div>

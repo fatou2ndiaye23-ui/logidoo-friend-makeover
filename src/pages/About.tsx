@@ -4,8 +4,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Users, Award, Globe, Truck, TrendingUp, Heart, Shield } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const About = () => {
+  const navigate = useNavigate();
   const stats = [
     { number: "10K+", label: "Clients satisfaits", icon: Users },
     { number: "50+", label: "Pays desservis", icon: Globe },
@@ -153,10 +155,10 @@ const About = () => {
             Nous recrutons des talents passionnés pour transformer la logistique africaine.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="btn-gradient">
+            <Button className="btn-gradient" onClick={() => navigate('/jobs')}>
               Voir nos offres d'emploi
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => navigate('/partnership')}>
               Devenir partenaire
             </Button>
           </div>

@@ -4,8 +4,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Plane, Ship, Truck, Package2, Zap, Shield } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
 
 const Products = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleLearnMore = (productName: string) => {
+    toast({
+      title: `${productName} - En savoir plus`,
+      description: "Contactez-nous pour plus d'informations sur ce produit.",
+    });
+  };
   const products = [
     {
       icon: Plane,
@@ -94,7 +105,7 @@ const Products = () => {
                     </li>
                   ))}
                 </ul>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full" onClick={() => handleLearnMore(product.title)}>
                   En savoir plus
                 </Button>
               </CardContent>
@@ -110,10 +121,10 @@ const Products = () => {
             Nos experts analysent vos besoins et créent la solution logistique parfaite pour votre entreprise.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="btn-gradient">
+            <Button className="btn-gradient" onClick={() => navigate('/quote')}>
               Demander un devis
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => navigate('/contact')}>
               Parler à un expert
             </Button>
           </div>

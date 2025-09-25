@@ -5,8 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Code, Book, Zap, Shield, Globe, Smartphone } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const API = () => {
+  const navigate = useNavigate();
   const apiFeatures = [
     {
       icon: Zap,
@@ -91,10 +93,10 @@ const API = () => {
             Intégrez facilement nos services logistiques dans vos applications avec notre API moderne et nos SDKs.
           </p>
           <div className="flex justify-center gap-4 mt-8">
-            <Button className="btn-gradient">
+            <Button className="btn-gradient" onClick={() => navigate('/auth')}>
               Commencer gratuitement
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => navigate('/documentation')}>
               <Book className="h-4 w-4 mr-2" />
               Documentation
             </Button>
@@ -198,7 +200,7 @@ const API = () => {
                             <code className="text-sm">{sdk.package}</code>
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" className="w-full">
+                        <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/documentation')}>
                           Voir la documentation
                         </Button>
                       </div>
@@ -219,10 +221,10 @@ const API = () => {
             Créez votre compte développeur et commencez à intégrer nos services en quelques minutes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="btn-gradient">
+            <Button className="btn-gradient" onClick={() => navigate('/auth')}>
               Créer un compte développeur
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => navigate('/examples')}>
               Voir des exemples de code
             </Button>
           </div>

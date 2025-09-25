@@ -3,9 +3,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Calendar, MapPin, ArrowLeftRight, Search } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import heroImage from '@/assets/hero-illustration.png';
 
 const Hero = () => {
+  const navigate = useNavigate();
   const [departure, setDeparture] = useState('');
   const [destination, setDestination] = useState('');
   const [transportMode, setTransportMode] = useState('aerial');
@@ -19,7 +21,7 @@ const Hero = () => {
       transportMode,
       transportType
     });
-    window.location.href = `/quote?${params.toString()}`;
+    navigate(`/quote?${params.toString()}`);
   };
 
   return (
