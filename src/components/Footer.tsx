@@ -87,10 +87,10 @@ const Footer = () => {
               © 2024 TERANGA LOGIX. Tous droits réservés.
             </p>
             <div className="flex space-x-6">
-              <a href="/#privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              <a href="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Politique de confidentialité
               </a>
-              <a href="/#terms" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              <a href="/terms" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Conditions d'utilisation
               </a>
             </div>
