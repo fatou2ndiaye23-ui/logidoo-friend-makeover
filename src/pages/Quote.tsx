@@ -31,9 +31,24 @@ const Quote = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      // Map form data to database column names
+      const dbData = {
+        departure: formData.departure,
+        destination: formData.destination,
+        transport_mode: formData.transportMode,
+        package_type: formData.packageType,
+        weight: formData.weight,
+        dimensions: formData.dimensions,
+        description: formData.description,
+        urgency: formData.urgency,
+        contact_name: formData.contactName,
+        contact_email: formData.contactEmail,
+        contact_phone: formData.contactPhone
+      };
+
       const { error } = await supabase
         .from('quotes')
-        .insert([formData]);
+        .insert([dbData]);
       
       if (error) throw error;
       
