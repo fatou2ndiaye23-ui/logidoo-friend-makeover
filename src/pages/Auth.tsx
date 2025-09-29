@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
+import { useUserRole } from '@/hooks/useUserRole';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -23,12 +24,26 @@ const Auth = () => {
   const { signUp, signIn, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { role, loading: roleLoading } = useUserRole();
 
   useEffect(() => {
-    if (user) {
-      navigate('/');
+    if (user && !roleLoading && role) {
+      // Rediriger vers le dashboard approprié selon le rôle
+      switch (role) {
+        case 'admin':
+          navigate('/admin');
+          break;
+        case 'developer':
+          navigate('/developer-dashboard');
+          break;
+        case 'client':
+          navigate('/client-dashboard');
+          break;
+        default:
+          navigate('/');
+      }
     }
-  }, [user, navigate]);
+  }, [user, role, roleLoading, navigate]);
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +83,7 @@ const Auth = () => {
         title: "Connexion réussie",
         description: "Bienvenue sur Teranga Logix !",
       });
-      navigate('/');
+      // La redirection sera gérée par useEffect après récupération du rôle
     }
     setLoading(false);
   };

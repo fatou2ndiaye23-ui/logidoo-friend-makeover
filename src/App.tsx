@@ -16,6 +16,8 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Departures from "./pages/Departures";
 import AdminDashboard from "./pages/AdminDashboard";
+import ClientDashboard from "./pages/ClientDashboard";
+import DeveloperDashboard from "./pages/DeveloperDashboard";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Jobs from "./pages/Jobs";
@@ -44,6 +46,8 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/departures" element={<Departures />} />
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/client-dashboard" element={<ClientDashboard />} />
+            <Route path="/developer-dashboard" element={<DeveloperDashboard />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/jobs" element={<Jobs />} />
