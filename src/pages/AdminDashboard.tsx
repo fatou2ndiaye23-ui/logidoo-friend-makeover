@@ -45,13 +45,13 @@ const AdminDashboard = () => {
   const checkUserRole = async () => {
     try {
       const { data, error } = await supabase
-        .from('profiles')
+        .from('user_roles')
         .select('role')
         .eq('user_id', user?.id)
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
-      setUserRole(data.role);
+      setUserRole(data?.role || '');
     } catch (error) {
       console.error('Error checking user role:', error);
     }
