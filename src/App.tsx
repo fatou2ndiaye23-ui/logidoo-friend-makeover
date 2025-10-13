@@ -18,6 +18,9 @@ import Departures from "./pages/Departures";
 import AdminDashboard from "./pages/AdminDashboard";
 import ClientDashboard from "./pages/ClientDashboard";
 import DeveloperDashboard from "./pages/DeveloperDashboard";
+import * as ClientPages from "./pages/client/ClientPlaceholder";
+import * as AdminPages from "./pages/admin/AdminPlaceholder";
+import * as DevPages from "./pages/developer/DeveloperPlaceholder";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Jobs from "./pages/Jobs";
@@ -46,8 +49,42 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/departures" element={<Departures />} />
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/operations" element={<AdminPages.AdminOperations />} />
+            <Route path="/admin/expeditions" element={<AdminPages.AdminExpeditions />} />
+            <Route path="/admin/corridors" element={<AdminPages.AdminCorridors />} />
+            <Route path="/admin/cotations" element={<AdminPages.AdminCotations />} />
+            <Route path="/admin/utilisateurs" element={<AdminPages.AdminUtilisateurs />} />
+            <Route path="/admin/clients" element={<AdminPages.AdminClients />} />
+            <Route path="/admin/prestataires" element={<AdminPages.AdminPrestataires />} />
+            <Route path="/admin/reclamations" element={<AdminPages.AdminReclamations />} />
+            <Route path="/admin/promotions" element={<AdminPages.AdminPromotions />} />
+            <Route path="/admin/localites" element={<AdminPages.AdminLocalites />} />
+            <Route path="/admin/zones" element={<AdminPages.AdminZones />} />
+            <Route path="/admin/tarifications" element={<AdminPages.AdminTarifications />} />
+            <Route path="/admin/pays" element={<AdminPages.AdminPays />} />
+            <Route path="/admin/parametres" element={<AdminPages.AdminParametres />} />
+            <Route path="/admin/nationals" element={<AdminPages.AdminNationals />} />
+            <Route path="/admin/internationals" element={<AdminPages.AdminInternationals />} />
             <Route path="/client-dashboard" element={<ClientDashboard />} />
+            <Route path="/client/commandes" element={<ClientPages.ClientCommandes />} />
+            <Route path="/client/livraisons" element={<ClientPages.ClientLivraisons />} />
+            <Route path="/client/boutiques" element={<ClientPages.ClientBoutiques />} />
+            <Route path="/client/debours" element={<ClientPages.ClientDebours />} />
+            <Route path="/client/entrepots" element={<ClientPages.ClientEntrepots />} />
+            <Route path="/client/zones" element={<ClientPages.ClientZones />} />
+            <Route path="/client/catalogues" element={<ClientPages.ClientCatalogues />} />
+            <Route path="/client/reclamations" element={<ClientPages.ClientReclamations />} />
+            <Route path="/client/loads" element={<ClientPages.ClientLoads />} />
+            <Route path="/client/promotions" element={<ClientPages.ClientPromotions />} />
+            <Route path="/client/profil" element={<ClientPages.ClientProfil />} />
+            <Route path="/client/parametres" element={<ClientPages.ClientParametres />} />
             <Route path="/developer-dashboard" element={<DeveloperDashboard />} />
+            <Route path="/developer/api" element={<DevPages.DeveloperAPI />} />
+            <Route path="/developer/documentation" element={<DevPages.DeveloperDocumentation />} />
+            <Route path="/developer/api-keys" element={<DevPages.DeveloperAPIKeys />} />
+            <Route path="/developer/exemples" element={<DevPages.DeveloperExemples />} />
+            <Route path="/developer/profil" element={<DevPages.DeveloperProfil />} />
+            <Route path="/developer/parametres" element={<DevPages.DeveloperParametres />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/jobs" element={<Jobs />} />

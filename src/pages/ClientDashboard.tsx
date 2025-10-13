@@ -6,9 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Package, MapPin, Clock, FileText } from 'lucide-react';
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { ClientSidebar } from "@/components/sidebars/ClientSidebar";
 
 const ClientDashboard = () => {
   const { user } = useAuth();
@@ -62,11 +62,15 @@ const ClientDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="py-8 px-4">
-        <div className="container mx-auto">
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <ClientSidebar />
+        <main className="flex-1">
+          <header className="h-16 border-b border-border flex items-center px-4">
+            <SidebarTrigger className="mr-4" />
+            <h2 className="text-xl font-semibold">Tableau de bord Client</h2>
+          </header>
+          <div className="container mx-auto px-4 py-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-foreground mb-2">
               Tableau de bord client
@@ -209,11 +213,10 @@ const ClientDashboard = () => {
               </Card>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+          </div>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 };
 

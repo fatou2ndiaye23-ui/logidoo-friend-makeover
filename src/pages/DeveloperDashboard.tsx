@@ -5,9 +5,9 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Code, Database, Key, Globe, BookOpen, Zap } from 'lucide-react';
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { DeveloperSidebar } from "@/components/sidebars/DeveloperSidebar";
 
 const DeveloperDashboard = () => {
   const { user } = useAuth();
@@ -58,11 +58,15 @@ const DeveloperDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="py-8 px-4">
-        <div className="container mx-auto">
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <DeveloperSidebar />
+        <main className="flex-1">
+          <header className="h-16 border-b border-border flex items-center px-4">
+            <SidebarTrigger className="mr-4" />
+            <h2 className="text-xl font-semibold">Tableau de bord Développeur</h2>
+          </header>
+          <div className="container mx-auto px-4 py-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-foreground mb-2">
               Portail développeur
@@ -257,11 +261,10 @@ const DeveloperDashboard = () => {
               </Card>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+          </div>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 };
 

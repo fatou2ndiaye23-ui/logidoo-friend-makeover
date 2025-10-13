@@ -7,9 +7,10 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Navigate } from 'react-router-dom';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Package, Users, Settings, MessageSquare, Clock, CheckCircle, XCircle } from 'lucide-react';
+import { useUserRole } from '@/hooks/useUserRole';
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AdminSidebar } from "@/components/sidebars/AdminSidebar";
 
 interface Quote {
   id: string;
@@ -31,31 +32,15 @@ interface Quote {
 const AdminDashboard = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { role: userRole } = useUserRole();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<string>('');
 
   useEffect(() => {
     if (user) {
-      checkUserRole();
       fetchQuotes();
     }
   }, [user]);
-
-  const checkUserRole = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user?.id)
-        .maybeSingle();
-
-      if (error) throw error;
-      setUserRole(data?.role || '');
-    } catch (error) {
-      console.error('Error checking user role:', error);
-    }
-  };
 
   const fetchQuotes = async () => {
     try {
@@ -151,11 +136,15 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="py-16 px-4">
-        <div className="container mx-auto">
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <AdminSidebar />
+        <main className="flex-1">
+          <header className="h-16 border-b border-border flex items-center px-4">
+            <SidebarTrigger className="mr-4" />
+            <h2 className="text-xl font-semibold">Tableau de bord Admin</h2>
+          </header>
+          <div className="container mx-auto px-4 py-8">
           <div className="mb-8">
             <h1 className="text-4xl font-bold text-foreground mb-4">
               Dashboard Administrateur
@@ -358,11 +347,10 @@ const AdminDashboard = () => {
               </Card>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
-      
-      <Footer />
-    </div>
+          </div>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 };
 
