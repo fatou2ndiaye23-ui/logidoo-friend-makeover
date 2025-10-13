@@ -23,26 +23,50 @@ const DeveloperDashboard = () => {
   const apiEndpoints = [
     {
       method: 'GET',
-      endpoint: '/api/shipments',
-      description: 'Récupérer la liste des expéditions',
+      endpoint: '/api/v1/shipments',
+      description: 'Récupérer la liste de toutes les expéditions',
       status: 'Actif'
     },
     {
       method: 'POST',
-      endpoint: '/api/shipments',
+      endpoint: '/api/v1/shipments',
       description: 'Créer une nouvelle expédition',
       status: 'Actif'
     },
     {
       method: 'GET',
-      endpoint: '/api/shipments/{id}/track',
-      description: 'Suivre une expédition',
+      endpoint: '/api/v1/shipments/{id}',
+      description: 'Récupérer les détails d\'une expédition',
+      status: 'Actif'
+    },
+    {
+      method: 'PUT',
+      endpoint: '/api/v1/shipments/{id}',
+      description: 'Mettre à jour une expédition',
+      status: 'Actif'
+    },
+    {
+      method: 'GET',
+      endpoint: '/api/v1/shipments/{id}/track',
+      description: 'Suivre une expédition en temps réel',
       status: 'Actif'
     },
     {
       method: 'POST',
-      endpoint: '/api/quotes',
+      endpoint: '/api/v1/quotes',
       description: 'Créer une demande de devis',
+      status: 'Actif'
+    },
+    {
+      method: 'GET',
+      endpoint: '/api/v1/quotes/{id}',
+      description: 'Récupérer un devis',
+      status: 'Actif'
+    },
+    {
+      method: 'GET',
+      endpoint: '/api/v1/zones',
+      description: 'Récupérer les zones de livraison disponibles',
       status: 'Actif'
     }
   ];
@@ -76,12 +100,12 @@ const DeveloperDashboard = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <Card>
               <CardContent className="flex items-center p-6">
                 <Code className="h-8 w-8 text-primary mr-4" />
                 <div>
-                  <p className="text-2xl font-bold">4</p>
+                  <p className="text-2xl font-bold">8</p>
                   <p className="text-muted-foreground">APIs disponibles</p>
                 </div>
               </CardContent>
@@ -101,8 +125,18 @@ const DeveloperDashboard = () => {
               <CardContent className="flex items-center p-6">
                 <Globe className="h-8 w-8 text-blue-500 mr-4" />
                 <div>
-                  <p className="text-2xl font-bold">150ms</p>
+                  <p className="text-2xl font-bold">120ms</p>
                   <p className="text-muted-foreground">Temps de réponse</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="flex items-center p-6">
+                <Key className="h-8 w-8 text-yellow-500 mr-4" />
+                <div>
+                  <p className="text-2xl font-bold">2</p>
+                  <p className="text-muted-foreground">Clés API actives</p>
                 </div>
               </CardContent>
             </Card>
