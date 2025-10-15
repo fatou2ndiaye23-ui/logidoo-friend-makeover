@@ -18,7 +18,7 @@ import Departures from "./pages/Departures";
 import AdminDashboard from "./pages/AdminDashboard";
 import ClientDashboard from "./pages/ClientDashboard";
 import DeveloperDashboard from "./pages/DeveloperDashboard";
-import * as ClientPages from "./pages/client/ClientPlaceholder";
+import * as ClientPages from "./pages/client";
 import * as AdminPages from "./pages/admin/AdminPlaceholder";
 import * as DevPages from "./pages/developer/DeveloperPlaceholder";
 import Privacy from "./pages/Privacy";
@@ -67,6 +67,10 @@ const App = () => (
             <Route path="/admin/internationals" element={<AdminPages.AdminInternationals />} />
             <Route path="/client-dashboard" element={<ClientDashboard />} />
             <Route path="/client/commandes" element={<ClientPages.ClientCommandes />} />
+            <Route path="/client/suivre-colis" element={<ClientPages.ClientSuivreColis />} />
+            <Route path="/client/historique" element={<ClientPages.ClientHistorique />} />
+            <Route path="/client/documents" element={<ClientPages.ClientDocuments />} />
+            <Route path="/client/factures" element={<ClientPages.ClientFactures />} />
             <Route path="/client/livraisons" element={<ClientPages.ClientLivraisons />} />
             <Route path="/client/boutiques" element={<ClientPages.ClientBoutiques />} />
             <Route path="/client/debours" element={<ClientPages.ClientDebours />} />
