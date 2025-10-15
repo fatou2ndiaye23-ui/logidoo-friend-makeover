@@ -78,7 +78,7 @@ const App = () => (
             <Route path="/client/promotions" element={<ClientPages.ClientPromotions />} />
             <Route path="/client/profil" element={<ClientPages.ClientProfil />} />
             <Route path="/client/parametres" element={<ClientPages.ClientParametres />} />
-            <Route path="/developer-dashboard" element={<DeveloperDashboard />} />
+            <Route path="/developer" element={<DeveloperDashboard />} />
             <Route path="/developer/api" element={<DevPages.DeveloperAPI />} />
             <Route path="/developer/documentation" element={<DevPages.DeveloperDocumentation />} />
             <Route path="/developer/api-keys" element={<DevPages.DeveloperAPIKeys />} />
