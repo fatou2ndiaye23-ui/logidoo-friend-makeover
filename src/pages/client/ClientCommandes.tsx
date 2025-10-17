@@ -7,50 +7,30 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Package, Search, Filter, Calendar, MapPin, Truck } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
 
 export const ClientCommandes = () => {
+  const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
 
-  // Données d'exemple - À remplacer par des données réelles de Supabase
-  const orders = [
-    {
-      id: 'CMD-001',
-      reference: 'REF-2024-001',
-      departure: 'Paris, France',
-      destination: 'Dakar, Sénégal',
-      status: 'in_transit',
-      createdAt: '2024-01-15',
-      estimatedDelivery: '2024-01-20',
-      weight: '50 kg',
-      transportMode: 'Aérien',
-      trackingNumber: 'TR123456789'
+  const { data: orders = [], isLoading } = useQuery({
+    queryKey: ['orders', user?.id],
+    queryFn: async () => {
+      if (!user) return [];
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      return data || [];
     },
-    {
-      id: 'CMD-002',
-      reference: 'REF-2024-002',
-      departure: 'Lyon, France',
-      destination: 'Abidjan, Côte d\'Ivoire',
-      status: 'delivered',
-      createdAt: '2024-01-10',
-      estimatedDelivery: '2024-01-18',
-      weight: '25 kg',
-      transportMode: 'Maritime',
-      trackingNumber: 'TR123456790'
-    },
-    {
-      id: 'CMD-003',
-      reference: 'REF-2024-003',
-      departure: 'Marseille, France',
-      destination: 'Douala, Cameroun',
-      status: 'pending',
-      createdAt: '2024-01-20',
-      estimatedDelivery: '2024-01-25',
-      weight: '100 kg',
-      transportMode: 'Maritime',
-      trackingNumber: 'TR123456791'
-    }
-  ];
+    enabled: !!user,
+  });
 
   const getStatusBadge = (status: string) => {
     const statusConfig = {
@@ -64,11 +44,27 @@ export const ClientCommandes = () => {
   };
 
   const filteredOrders = orders.filter(order => {
-    const matchesSearch = order.reference.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.trackingNumber.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = order.order_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         order.departure.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         order.destination.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesFilter = filterStatus === 'all' || order.status === filterStatus;
     return matchesSearch && matchesFilter;
   });
+
+  if (isLoading) {
+    return (
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full">
+          <ClientSidebar />
+          <main className="flex-1 p-6">
+            <div className="flex items-center justify-center h-full">
+              <p>Chargement...</p>
+            </div>
+          </main>
+        </div>
+      </SidebarProvider>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -158,9 +154,9 @@ export const ClientCommandes = () => {
                   <CardHeader>
                     <div className="flex justify-between items-start">
                       <div>
-                        <CardTitle className="text-lg">{order.reference}</CardTitle>
+                        <CardTitle className="text-lg">{order.order_number}</CardTitle>
                         <p className="text-sm text-muted-foreground mt-1">
-                          Suivi: {order.trackingNumber}
+                          {order.package_count} colis
                         </p>
                       </div>
                       {getStatusBadge(order.status)}
@@ -178,10 +174,10 @@ export const ClientCommandes = () => {
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
-                        <Truck className="h-5 w-5 text-muted-foreground mt-0.5" />
+                        <Package className="h-5 w-5 text-muted-foreground mt-0.5" />
                         <div>
-                          <p className="text-sm font-medium">Mode de transport</p>
-                          <p className="text-sm text-muted-foreground">{order.transportMode}</p>
+                          <p className="text-sm font-medium">Poids</p>
+                          <p className="text-sm text-muted-foreground">{order.weight} kg</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
@@ -189,22 +185,24 @@ export const ClientCommandes = () => {
                         <div>
                           <p className="text-sm font-medium">Date de commande</p>
                           <p className="text-sm text-muted-foreground">
-                            {new Date(order.createdAt).toLocaleDateString('fr-FR')}
+                            {new Date(order.created_at).toLocaleDateString('fr-FR')}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-start gap-2">
-                        <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
-                        <div>
-                          <p className="text-sm font-medium">Livraison estimée</p>
-                          <p className="text-sm text-muted-foreground">
-                            {new Date(order.estimatedDelivery).toLocaleDateString('fr-FR')}
-                          </p>
+                      {order.delivery_date && (
+                        <div className="flex items-start gap-2">
+                          <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
+                          <div>
+                            <p className="text-sm font-medium">Livraison prévue</p>
+                            <p className="text-sm text-muted-foreground">
+                              {new Date(order.delivery_date).toLocaleDateString('fr-FR')}
+                            </p>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                     <div className="flex justify-between items-center pt-4 border-t">
-                      <p className="text-sm text-muted-foreground">Poids: {order.weight}</p>
+                      <p className="text-sm text-muted-foreground">Montant: {order.amount.toLocaleString()} CFA</p>
                       <Button variant="outline" size="sm">
                         Voir les détails
                       </Button>

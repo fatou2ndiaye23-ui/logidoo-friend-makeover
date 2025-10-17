@@ -7,18 +7,25 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MapPin, Navigation, DollarSign } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 export function ClientZones() {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
 
-  const zones = [
-    { id: "Z1", nom: "Dakar Centre", region: "Dakar", tarif: 2500, delai: "1 jour", active: true, communes: 15 },
-    { id: "Z2", nom: "Dakar Banlieue", region: "Dakar", tarif: 3000, delai: "1-2 jours", active: true, communes: 22 },
-    { id: "Z3", nom: "Thiès", region: "Thiès", tarif: 4500, delai: "2 jours", active: true, communes: 10 },
-    { id: "Z4", nom: "Saint-Louis", region: "Saint-Louis", tarif: 6000, delai: "3 jours", active: true, communes: 8 },
-    { id: "Z5", nom: "Kaolack", region: "Kaolack", tarif: 5500, delai: "2-3 jours", active: false, communes: 12 },
-  ];
+  const { data: zones = [], isLoading } = useQuery({
+    queryKey: ['delivery_zones'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('delivery_zones')
+        .select('*')
+        .order('name');
+      
+      if (error) throw error;
+      return data || [];
+    },
+  });
 
   const handleViewZone = (id: string, nom: string) => {
     toast({
@@ -28,12 +35,28 @@ export function ClientZones() {
   };
 
   const filteredZones = zones.filter(z =>
-    z.nom.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    z.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     z.region.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const zonesActives = zones.filter(z => z.active).length;
-  const tarifMoyen = zones.reduce((acc, z) => acc + z.tarif, 0) / zones.length;
+  const zonesActives = zones.filter(z => z.status === 'active').length;
+  const tarifMoyen = zones.length > 0 ? zones.reduce((acc, z) => acc + Number(z.tariff), 0) / zones.length : 0;
+  const totalCommunes = zones.reduce((acc, z) => acc + (z.communes || 0), 0);
+
+  if (isLoading) {
+    return (
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full">
+          <ClientSidebar />
+          <main className="flex-1 p-6">
+            <div className="flex items-center justify-center h-full">
+              <p>Chargement...</p>
+            </div>
+          </main>
+        </div>
+      </SidebarProvider>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -76,9 +99,7 @@ export function ClientZones() {
                 <Navigation className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">
-                  {zones.reduce((acc, z) => acc + z.communes, 0)}
-                </div>
+                <div className="text-2xl font-bold">{totalCommunes}</div>
                 <p className="text-xs text-muted-foreground">Communes desservies</p>
               </CardContent>
             </Card>
@@ -102,35 +123,35 @@ export function ClientZones() {
                     <CardHeader>
                       <div className="flex items-start justify-between">
                         <div>
-                          <CardTitle className="text-base">{zone.nom}</CardTitle>
+                          <CardTitle className="text-base">{zone.name}</CardTitle>
                           <CardDescription className="flex items-center gap-1 mt-1">
                             <MapPin className="h-3 w-3" />
                             {zone.region}
                           </CardDescription>
                         </div>
-                        <Badge variant={zone.active ? "default" : "secondary"}>
-                          {zone.active ? "Active" : "Inactive"}
+                        <Badge variant={zone.status === 'active' ? "default" : "secondary"}>
+                          {zone.status === 'active' ? "Active" : "Inactive"}
                         </Badge>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Tarif:</span>
-                        <span className="font-medium">{zone.tarif.toLocaleString()} CFA</span>
+                        <span className="font-medium">{Number(zone.tariff).toLocaleString()} CFA</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Délai:</span>
-                        <span className="font-medium">{zone.delai}</span>
+                        <span className="font-medium">{zone.delivery_time}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Communes:</span>
-                        <span className="font-medium">{zone.communes}</span>
+                        <span className="font-medium">{zone.communes || 0}</span>
                       </div>
                       <Button 
                         variant="outline" 
                         size="sm" 
                         className="w-full"
-                        onClick={() => handleViewZone(zone.id, zone.nom)}
+                        onClick={() => handleViewZone(zone.id, zone.name)}
                       >
                         Voir les détails
                       </Button>
